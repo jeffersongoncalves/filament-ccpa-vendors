@@ -51,8 +51,7 @@ it('lists vendors with their issues', function () {
 it('edits the checklist, keeping the stored map', function () {
     $vendor = Vendor::create(['name' => 'Ad network', 'role' => VendorRole::ThirdParty, 'dpa_signed_at' => now(), 'dpa_checklist' => ['limited_purposes' => true]]);
 
-    Livewire::test(EditVendor::class, ['record' => $vendor->getKey()])
-        ->assertFormSet(['dpa_checklist' => ['limited_purposes']])
+    Livewire::test(EditVendor::class, ['record' => $vendor->getKey()])->assertSchemaStateSet(['dpa_checklist' => ['limited_purposes']], 'form')
         ->assertSee('Limits the use to the specified purposes of the sale or sharing')
         ->assertDontSee('Contractor certifies')
         ->fillForm(['dpa_checklist' => ['limited_purposes', 'same_protection']])
